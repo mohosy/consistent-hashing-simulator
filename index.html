@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Consistent Hashing Simulator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="card hero">
+        <p class="eyebrow">DISTRIBUTED SYSTEMS VISUAL LAB</p>
+        <h1>Consistent Hashing Simulator</h1>
+        <p>
+          Explore key placement across a hash ring. Add/remove nodes, tune virtual node count, and measure exactly how
+          many keys remap.
+        </p>
+      </header>
+
+      <section class="layout">
+        <aside class="card controls">
+          <h2>Controls</h2>
+
+          <label>
+            Nodes (comma-separated)
+            <input id="nodes-input" value="node-a,node-b,node-c" />
+          </label>
+
+          <label>
+            Virtual nodes per node
+            <input id="vnodes-input" type="number" min="1" value="120" />
+          </label>
+
+          <label>
+            Key count
+            <input id="keys-input" type="number" min="10" value="2000" />
+          </label>
+
+          <div class="actions">
+            <button id="build-btn" class="primary">Build Ring</button>
+            <button id="add-node-btn">Add Node</button>
+            <button id="remove-node-btn">Remove Node</button>
+          </div>
+
+          <div id="status" class="status"></div>
+        </aside>
+
+        <main class="stack">
+          <section class="card">
+            <h2>Ring</h2>
+            <canvas id="ring-canvas" width="720" height="420"></canvas>
+          </section>
+
+          <section class="card">
+            <h2>Summary</h2>
+            <div id="summary" class="summary"></div>
+          </section>
+
+          <section class="card">
+            <h2>Node Distribution</h2>
+            <div class="table-wrap">
+              <table id="dist-table">
+                <thead>
+                  <tr>
+                    <th>Node</th>
+                    <th>Assigned Keys</th>
+                    <th>Share</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </section>
+        </main>
+      </section>
+    </main>
+
+    <script type="module" src="src/app.js"></script>
+  </body>
+</html>
